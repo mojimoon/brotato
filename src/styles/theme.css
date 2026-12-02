@@ -98,7 +98,7 @@
   --tag-struct-bg: #3a2a1a; --tag-struct-fg: #ffb74d;
   --tag-struct-bg-hover: #4a3520; --tag-struct-fg-hover: #ffcc80;
   /* effect markers */
-  --mark-green: #22c55e; --mark-red: #ef4444; --mark-purple: #a855f7;
+  --mark-green: #22c55e; --mark-red: #ef4444; --mark-purple: #a855f7; --mark-amber: #f59e0b;
   --mark-meca: #3fcafc; --mark-mutant: #d2ff5e; --mut-copy: #facc15;
   /* weapon scaling text */
   --scaling: #eae2b0; --scaling-pct: #ddd;
@@ -283,7 +283,7 @@ html.light-theme, body.light-theme {
   --tag-pet-bg-hover: #a5d6a7; --tag-pet-fg-hover: #0d3b0d;
   --tag-struct-bg: #fff3e0; --tag-struct-fg: #e65100;
   --tag-struct-bg-hover: #ffe0b2; --tag-struct-fg-hover: #bf360c;
-  --mark-green: #107535; --mark-red: #dc2626; --mark-purple: #9333ea;
+  --mark-green: #107535; --mark-red: #dc2626; --mark-purple: #9333ea; --mark-amber: #b45309;
   --mark-meca: #0b7fb0; --mark-mutant: #5a8a00; --mut-copy: #ca8a04;
   --scaling: #333; --scaling-pct: #333;
   --curse-off-bg: #f0f0f0; --curse-off-border: #ccc; --curse-off-fg: #888;

@@ -2,7 +2,7 @@ import { ref, computed, watch, nextTick } from 'vue'
 
 // ---- 数据基准地址 ----
 export const BASE = import.meta.env.MODE === 'production'
-  ? 'https://cdn.jsdmirror.com/gh/mojimoon/brotato@v1.2.0.4.3/public/'
+  ? 'https://cdn.jsdmirror.com/gh/mojimoon/brotato@v1.2.0.5.0/public/'
   : import.meta.env.BASE_URL
 
 // ---- 共享字符串字典 ----
@@ -592,8 +592,11 @@ export function historyLineHtml(line) {
     case 'new': h = badge('add', s.histNew); break
     default: h = R(line.text)
   }
-  return line.tiers ? `<span class="hist-tier">${line.tiers}</span>${h}` : h
+  if (line.tiers) h = `<span class="hist-tier">${line.tiers}</span>` + h
+  const nat = NAT_LABEL[line.nat]
+  return nat ? `<span class="hist-nat ${line.nat}">${s[nat]}</span>` + h : h
 }
+const NAT_LABEL = { buff: 'histBuff', nerf: 'histNerf', rework: 'histRework', fix: 'histFix' }
 
 // <scaling> 与 <icon> 标签；mult(fixed) 给出系数倍率
 function renderTags(text, mult, mecaMark = false) {
@@ -989,7 +992,7 @@ export function getRangedCooldownRange(stats, atkSpd, weaponCount = DEFAULT_WEAP
 export function getMeleeCooldownRange(stats, atkSpd, weaponCount = DEFAULT_WEAPON_COUNT, statRange = 0, bigReload = false) {
   const wcf = getWeaponCooldownFrames(stats.cooldown, atkSpd)
   if (isAnimationDriven(stats)) {
-    // 冷却在动画播放期间暂停：一次攻击 = 动画 ceil(0.48×60)=29 帧 + ceil(随机冷却) 帧（1.2.0.1 无头逐帧实测，攻速 -50/0/100 下动画恒为 29 帧）
+    // 冷却在动画播放期间暂停：一次攻击 = 动画 ceil(attack_duration×60) 帧 + ceil(随机冷却) 帧（1.2.0.1 无头逐帧实测 0.48 秒 = 29 帧，攻速 -50/0/100 下不变；1.2.0.5 起 0.32 秒 = 20 帧）
     const add_cd = Math.ceil(Number(stats.attack_duration) * COOLDOWN_FPS)
     const maxRand = Math.min((weaponCount * wcf) / 5.0, weaponCount * 5.0)
     return {

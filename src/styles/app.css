@@ -443,8 +443,13 @@ div.no-mut-copy { margin-top: 6px; white-space: normal; }
 .hist-label::after { content: ':'; }
 .hist-tier { display: inline-block; margin-right: 6px; padding: 0 5px; border-radius: 3px; background: var(--bg-inset); color: var(--text-muted); font-size: 11px; }
 .hist-badge { display: inline-block; margin-right: 6px; padding: 0 5px; border-radius: 3px; font-size: 11px; line-height: 18px; }
-.hist-badge.add { background: color-mix(in srgb, var(--mark-green) 18%, transparent); color: var(--mark-green); }
-.hist-badge.del { background: color-mix(in srgb, var(--mark-red) 18%, transparent); color: var(--mark-red); }
+/* 新增 / 移除：中性；颜色留给调整性质（增强 / 削弱 / 重做 / 修复） */
+.hist-badge.add, .hist-badge.del { background: var(--bg-inset); color: var(--text-muted); }
+.hist-nat { display: inline-block; margin-right: 6px; padding: 0 5px; border-radius: 3px; font-size: 11px; line-height: 18px; font-weight: 600; }
+.hist-nat.buff { background: color-mix(in srgb, var(--mark-green) 18%, transparent); color: var(--mark-green); }
+.hist-nat.nerf { background: color-mix(in srgb, var(--mark-red) 18%, transparent); color: var(--mark-red); }
+.hist-nat.rework { background: color-mix(in srgb, var(--mark-amber) 18%, transparent); color: var(--mark-amber); }
+.hist-nat.fix { background: color-mix(in srgb, var(--text-muted) 16%, transparent); color: var(--text-muted); }
 .hist-plus { color: var(--mark-green); }
 .hist-minus { color: var(--mark-red); }
 .hist-lines .stat-inline-icon { vertical-align: middle; }

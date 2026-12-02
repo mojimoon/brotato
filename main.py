@@ -15,9 +15,9 @@ logging.basicConfig(
 log = logging.getLogger(__name__)
 
 CODEX_DIR = Path(__file__).resolve().parent            # codex/
-# decompiled game root: $BROTATO_GAME, else codex/.. if it is a Godot project, else ../1.2.0.4
+# decompiled game root: $BROTATO_GAME, else codex/.. if it is a Godot project, else ../1.2.0.5
 BASE_DIR = Path(os.environ.get('BROTATO_GAME') or (
-    CODEX_DIR.parent if (CODEX_DIR.parent / 'project.godot').exists() else CODEX_DIR.parent / '1.2.0.4'))
+    CODEX_DIR.parent if (CODEX_DIR.parent / 'project.godot').exists() else CODEX_DIR.parent / '1.2.0.5'))
 OUTPUT_DIR = CODEX_DIR / "public"
 OUTPUT_JSON = OUTPUT_DIR / "data" / "brotato_data.json"
 OUTPUT_ICONS = OUTPUT_DIR / "icons"
@@ -1044,6 +1044,19 @@ def _load_mutation_rules():
 
 
 MUTATION_LISTS, _GD_BY_PATH, _GD_BY_NAME = _load_mutation_rules()
+
+
+def _load_mutation_remove_by_item():
+    """1.2.0.5 mutation_remove_blacklist_by_item: {item id: {effect keys whose downside mutation can't remove}}."""
+    src = (BASE_DIR / 'dlcs' / 'dlc_2' / 'dlc_2_data.gd').read_text(encoding='utf-8')
+    m = re.search(r'var mutation_remove_blacklist_by_item[^{]*\{(.*?)\n\}', src, re.DOTALL)
+    if not m:
+        return {}
+    return {item: set(re.findall(r'Keys\.(\w+)_hash', keys))
+            for item, keys in re.findall(r'Keys\.(\w+)_hash\s*:\s*\[(.*?)\]', m.group(1), re.DOTALL)}
+
+
+MUTATION_REMOVE_BY_ITEM = _load_mutation_remove_by_item()
 
 
 def _script_classes(path):
@@ -3694,7 +3707,8 @@ def get_effects(parsed, parent_id='', is_weapon=False):
                         # negatives are removable unless on a character or an item can_item_be_mutated() rejects
                         mut = eff_data.pop('mut', None)
                         if mut == 'neg' and (parent_id.startswith('character_') or parent_id in ('item_tumor', 'item_axolotl')
-                                             or 'item_builder_turret' in parent_id or 'evolved_leap' in parent_id):
+                                             or 'item_builder_turret' in parent_id or 'evolved_leap' in parent_id
+                                             or eff_data.get('key') in MUTATION_REMOVE_BY_ITEM.get(parent_id, ())):
                             mut = 'no_remove'
                         mi = eff_data.pop('_mut_info', None)
                         # curse-added lines (Sifd's dodge, extra armor...) are plain Effects in item.effects,
@@ -4172,7 +4186,14 @@ def main():
     all_weapons.sort(key=sort_key)
     all_items.sort(key=sort_key)
     add_related(all_items, all_characters)
-    
+    # banned ids match my_id as strings; a typo bans nothing (1.2.0.5 Arsonist: "item_reinforceed_steel")
+    item_ids = {i['id'] for i in all_items}
+    for c in all_characters:
+        bad = [i for i in c['banned'] if i not in item_ids]
+        if bad:
+            log.warning(f"  {c['id']}: banned ids match no item, ignored: {bad}")
+            c['banned'] = [i for i in c['banned'] if i in item_ids]
+
     translations = get_relevant_translations()
     log.info(f"  Extracted {len(translations)} relevant translation entries")
     
