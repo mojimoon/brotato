@@ -1,4 +1,5 @@
 import os
+import sys
 from update_history import build_history, prune_lang
 import re
 import math
@@ -15,9 +16,9 @@ logging.basicConfig(
 log = logging.getLogger(__name__)
 
 CODEX_DIR = Path(__file__).resolve().parent            # codex/
-# decompiled game root: $BROTATO_GAME, else codex/.. if it is a Godot project, else ../1.2.0.5
+# decompiled game root: $BROTATO_GAME, else codex/.. if it is a Godot project, else ../1.2.0.6
 BASE_DIR = Path(os.environ.get('BROTATO_GAME') or (
-    CODEX_DIR.parent if (CODEX_DIR.parent / 'project.godot').exists() else CODEX_DIR.parent / '1.2.0.5'))
+    CODEX_DIR.parent if (CODEX_DIR.parent / 'project.godot').exists() else CODEX_DIR.parent / '1.2.0.6'))
 OUTPUT_DIR = CODEX_DIR / "public"
 OUTPUT_JSON = OUTPUT_DIR / "data" / "brotato_data.json"
 OUTPUT_ICONS = OUTPUT_DIR / "icons"
@@ -4186,7 +4187,7 @@ def main():
     all_weapons.sort(key=sort_key)
     all_items.sort(key=sort_key)
     add_related(all_items, all_characters)
-    # banned ids match my_id as strings; a typo bans nothing (1.2.0.5 Arsonist: "item_reinforceed_steel")
+    # banned ids match my_id as strings; a typo bans nothing (1.2.0.5 Arsonist: "item_reinforceed_steel", fixed in 1.2.0.6)
     item_ids = {i['id'] for i in all_items}
     for c in all_characters:
         bad = [i for i in c['banned'] if i not in item_ids]
@@ -4253,7 +4254,8 @@ def main():
         }
     }
     
-    data['history'], data['mech_history'] = build_history(data, tr, render_effect_text)
+    data['history'], data['mech_history'] = build_history(data, tr, render_effect_text,
+                                                       freeze='--freeze-history' in sys.argv)
     data = clean_arrays_for_json(data)
 
     ui_strings = load_ui_strings()

@@ -4,7 +4,7 @@
 
 基于反编译游戏数据构建的 Brotato 网页图鉴（13 种语言）。仓库位于反编译游戏根目录下的 `codex/` 子目录中。
 
-**关键前提**：数据管线需要 GDRE 反编译的 **1.2** 游戏工程。`BASE_DIR` 依次取：环境变量 `BROTATO_GAME` → `codex/..`（若其中有 `project.godot`）→ `codex/../1.2.0.5`（1.2.0.5 正式版）。
+**关键前提**：数据管线需要 GDRE 反编译的 **1.2** 游戏工程。`BASE_DIR` 依次取：环境变量 `BROTATO_GAME` → `codex/..`（若其中有 `project.godot`）→ `codex/../1.2.0.6`（1.2.0.6 正式版）。
 
 ## 技术栈
 
@@ -87,7 +87,7 @@ public/data/brotato_data.<lang>.json ×13 + languages.json + public/icons/
 - 自由文本 `N(...)` 必须写满 13 种语言；`{@KEY}` 替换为游戏翻译（物品 / 角色名等）
 - 每行带调整性质 `nat`：buff 增强 / nerf 削弱 / rework 重做 / fix 修复（修复意料外行为，如角色禁用无用道具）。与「新增 / 移除」无关：新增负面效果 = 削弱。数值行按游戏配色（绿 = 有利）和数值方向自动判断，判断不了或方向相反（如“击杀 N 个敌人”越少越好）时在操作末尾加 `{'nat': ...}` 或逐行 `{'nats': [..., None = 自动]}`；`N(nat=..., ...)` 给注释行定性。移除初始武器默认为修复。条目中未定性的行在 main.py 输出中警告；`MECH_HISTORY` 可不定性（新功能、1.2.0.0 初期性能）
 - `MECH_HISTORY` 只写通用机制；只涉及某个角色 / 道具的规则（如异变不能复制某效果）写在该条目的 `ENTRY_HISTORY` 里
-- 新版本：给上一版本的数据打 tag 后在 `SNAP_*` 中引用；前端渲染在 `historyLineHtml()`，组件 `HistorySection` / `HistoryList`
+- 增量构建：已冻结版本的历史（13 种语言渲染结果）存在 `history_frozen.json`，构建时直接读取、跳过这些版本的定义，只计算新版本，平时构建不需要 git 快照。新版本流程：先在旧数据上运行 `python main.py --freeze-history`（重新计算并冻结当前定义的全部版本），再换新游戏文件，新版本条目用 `snap` 对比上一版本 tag 与 `cur`。已冻结版本若要补条目，需重新 `--freeze-history`（此时旧版本的 `snap` 仍需对应 tag 存在）；前端渲染在 `historyLineHtml()`，组件 `HistorySection` / `HistoryList`
 
 ### build_ui_strings.py
 

@@ -22,7 +22,12 @@ Entry ops (ENTRY_HISTORY):
 Patch notes: other_mods/update_log.txt. Where the notes and the game files disagree, the files
 win (e.g. Hiker 1.2.0.0: 5 -> 6 materials every 10 steps). Corrected notes: docs/official-patch-notes-1.2.md.
 1.2.0.2-beta0 / beta1 are merged into 1.2.0.2, 1.2.0.4-beta0 / beta1 into 1.2.0.4.
-1.2.0.5: the Arsonist's new ban "item_reinforceed_steel" is a typo (matches no item) and is left out. Enemy changes and bug fixes are left out.
+
+Incremental builds: history_frozen.json holds the rendered history (all languages) of every
+frozen version; their definitions below are skipped, so only newer versions are diffed and
+`python main.py` needs no git snapshots. New game version: first run
+`python main.py --freeze-history` on the current data (freezes every defined version), then
+switch to the new game files and add its entries ('snap' previous tag vs 'cur', 'start', 'note'...).
 """
 import copy
 import difflib
@@ -376,10 +381,10 @@ ENTRY_HISTORY = [
         it="Quando maledetto, il Contraccolpo necessario per il doppio dei danni ora scende a 6–8 invece di salire",
     ))]),
     # ---- 1.2.0.5 ----
-    ('1.2.0.5', 'weapon_whip', [('snap', SNAP_1204, 'cur', {'nat': 'rework'}), ('note', SWING)]),
-    ('1.2.0.5', 'weapon_flail', [('snap', SNAP_1204, 'cur', {'nat': 'rework'}), ('note', SWING)]),
+    ('1.2.0.5', 'weapon_whip', [('snap', SNAP_1204, SNAP_1205, {'nat': 'rework'}), ('note', SWING)]),
+    ('1.2.0.5', 'weapon_flail', [('snap', SNAP_1204, SNAP_1205, {'nat': 'rework'}), ('note', SWING)]),
     ('1.2.0.5', 'weapon_awl', [
-        ('snap', SNAP_1204, 'cur'),
+        ('snap', SNAP_1204, SNAP_1205),
         ('start_for', ['character_wildling']),
         ('note', N(nat='buff',
             en='Weapon size +15%',
@@ -398,7 +403,7 @@ ENTRY_HISTORY = [
         )),
     ]),
     ('1.2.0.5', 'weapon_shovel', [
-        ('snap', SNAP_1204, 'cur'),
+        ('snap', SNAP_1204, SNAP_1205),
         ('note', N(nat='buff',
             en='The dig chance is no longer divided by (1 + crates already dropped this wave); the tooltip shows how many crates it has dug up',
             fr="La chance de déterrer n'est plus divisée par (1 + caisses déjà tombées cette vague) ; l'infobulle indique le nombre de caisses déterrées",
@@ -415,16 +420,16 @@ ENTRY_HISTORY = [
             it='La probabilità di dissotterrare non è più divisa per (1 + casse già cadute in questa ondata); la descrizione mostra le casse dissotterrate',
         )),
     ]),
-    ('1.2.0.5', 'weapon_crowbar', [('snap', SNAP_1204, 'cur')]),
-    ('1.2.0.5', 'weapon_meat_tenderizer', [('snap', SNAP_1204, 'cur')]),
-    ('1.2.0.5', 'weapon_pan_flute', [('snap', SNAP_1204, 'cur')]),
-    ('1.2.0.5', 'weapon_blowgun', [('snap', SNAP_1204, 'cur')]),
-    ('1.2.0.5', 'weapon_combat_shotgun', [('snap', SNAP_1204, 'cur')]),
-    ('1.2.0.5', 'weapon_machinegun', [('snap', SNAP_1204, 'cur')]),
-    ('1.2.0.5', 'weapon_sticky_grenade', [('snap', SNAP_1204, 'cur')]),
-    ('1.2.0.5', 'weapon_lute', [('snap', SNAP_1204, 'cur')]),
+    ('1.2.0.5', 'weapon_crowbar', [('snap', SNAP_1204, SNAP_1205)]),
+    ('1.2.0.5', 'weapon_meat_tenderizer', [('snap', SNAP_1204, SNAP_1205)]),
+    ('1.2.0.5', 'weapon_pan_flute', [('snap', SNAP_1204, SNAP_1205)]),
+    ('1.2.0.5', 'weapon_blowgun', [('snap', SNAP_1204, SNAP_1205)]),
+    ('1.2.0.5', 'weapon_combat_shotgun', [('snap', SNAP_1204, SNAP_1205)]),
+    ('1.2.0.5', 'weapon_machinegun', [('snap', SNAP_1204, SNAP_1205)]),
+    ('1.2.0.5', 'weapon_sticky_grenade', [('snap', SNAP_1204, SNAP_1205)]),
+    ('1.2.0.5', 'weapon_lute', [('snap', SNAP_1204, SNAP_1205)]),
     ('1.2.0.5', 'item_hungry_hungry_dinosaur', [
-        ('snap', SNAP_1204, 'cur', {'nat': 'rework'}),
+        ('snap', SNAP_1204, SNAP_1205, {'nat': 'rework'}),
         ('note', N(nat='buff',
             en='Each dinosaur counts its own fruits (shown in its tooltip); it grows with every fruit, reaching double size (and bite range) at 20, and walks to the nearest fruit on the map when idle',
             fr="Chaque dinosaure compte ses propres fruits (affichés dans son infobulle) ; il grandit à chaque fruit, atteint le double de sa taille (et de sa portée de morsure) à 20, et va vers le fruit le plus proche quand il est inactif",
@@ -441,7 +446,7 @@ ENTRY_HISTORY = [
             it='Ogni dinosauro conta i propri frutti (nella descrizione); cresce a ogni frutto, raggiunge il doppio della taglia (e della portata del morso) a 20 e, se inattivo, va al frutto più vicino sulla mappa',
         )),
     ]),
-    ('1.2.0.5', 'item_virus', [('snap', SNAP_1204, 'cur', {'nat': 'rework'})]),
+    ('1.2.0.5', 'item_virus', [('snap', SNAP_1204, SNAP_1205, {'nat': 'rework'})]),
     ('1.2.0.5', 'item_dart_trap', [('note', N(nat='buff',
         en='Darts gain 1 Piercing', fr='Les fléchettes gagnent 1 de perforation', zh='飞箭新增1点穿透',
         ja='矢に貫通1を追加', ko='다트에 관통 1 추가', zh_TW='飛箭新增1點穿透', ru='Дротики получают 1 пробивание',
@@ -463,8 +468,8 @@ ENTRY_HISTORY = [
         tr='Mutasyona uğrayan eşya daha yüksek seviyeli bir eşyayla değiştirilince, değiştirilen eşyanın bir efekti {@ITEM_TUMOR} üzerine kopyalanır',
         it="Quando un oggetto in mutazione viene sostituito da uno di livello superiore, un effetto dell'oggetto sostituito viene copiato sul {@ITEM_TUMOR}",
     ))]),
-    ('1.2.0.5', 'item_lifeform_scanner', [('snap', SNAP_1204, 'cur')]),
-    ('1.2.0.5', 'item_used_lifeform_scanner', [('snap', SNAP_1204, 'cur')]),
+    ('1.2.0.5', 'item_lifeform_scanner', [('snap', SNAP_1204, SNAP_1205)]),
+    ('1.2.0.5', 'item_used_lifeform_scanner', [('snap', SNAP_1204, SNAP_1205)]),
     ('1.2.0.5', 'item_doc_moth', [('note', N(nat='fix',
         en='No longer appears for characters who can\'t use Lifesteal and HP Regeneration ({@CHARACTER_CHUNKY}, {@CHARACTER_DRUID}, {@CHARACTER_GOLEM}, {@CHARACTER_VETERAN})',
         fr='N\'apparaît plus pour les personnages qui ne peuvent pas utiliser le Vol de vie et la Régénération ({@CHARACTER_CHUNKY}, {@CHARACTER_DRUID}, {@CHARACTER_GOLEM}, {@CHARACTER_VETERAN})',
@@ -481,12 +486,12 @@ ENTRY_HISTORY = [
         it='Non compare più per i personaggi che non possono usare Rubavita e Rigenerazione ({@CHARACTER_CHUNKY}, {@CHARACTER_DRUID}, {@CHARACTER_GOLEM}, {@CHARACTER_VETERAN})',
     ))]),
 ] + [
-    ('1.2.0.5', f'item_{p}', [('snap', SNAP_1204, 'cur')])
+    ('1.2.0.5', f'item_{p}', [('snap', SNAP_1204, SNAP_1205)])
     for p in ('turret', 'landmines', 'bleeding_turret', 'exothermic_reaction', 'fossil_right_leg',
               'fossil_left_leg', 'fossil_left_arm', 'fossil_jaw', 'fossil_skull', 'jamming_backpack', 'mud_lover',
               'predators_claw', 'rusty_antenna', 'smelly_rafflesia', 'titanium_excess')
 ] + [
-    ('1.2.0.5', f'character_{c}', [('snap', SNAP_1204, 'cur')])
+    ('1.2.0.5', f'character_{c}', [('snap', SNAP_1204, SNAP_1205)])
     for c in ('time_shifter', 'droid')
 ] + [
     ('1.2.0.5', f'character_{c}', [('note', EXTRA_PICK(w))])
@@ -501,6 +506,11 @@ ENTRY_HISTORY = [
     ('1.2.0.5', 'character_builder', [('start', [], ['weapon_boomerang_1'], {'nat': 'nerf'}), ('ban', ['weapon_boomerang_1'], {'nat': 'nerf'})]),
     ('1.2.0.5', 'character_droid', [('ban', ['item_pocket_watch'])]),
     ('1.2.0.5', 'character_survivor', [('ban', ['item_titanium_excess'])]),
+
+    # ---- 1.2.0.6 ----
+    ('1.2.0.6', 'character_archaeologist', [('start', ['weapon_revolver_1'], [])]),
+    ('1.2.0.6', 'weapon_revolver', [('start_for', ['character_archaeologist'])]),
+    ('1.2.0.6', 'character_arsonist', [('ban', ['item_reinforced_steel'], {'nat': 'fix'})]),
 ]
 
 
@@ -1373,11 +1383,28 @@ def _vkey(v):
     return [int(x) for x in re.findall(r'\d+', v)]
 
 
-def build_history(data, tr, render):
-    """-> (entry_history {id: [{v, lines}]}, mech_history [{v, lines}]); texts are {lang: str}."""
+FROZEN_PATH = CODEX_DIR / 'history_frozen.json'
+
+
+def build_history(data, tr, render, freeze=False):
+    """-> (entry_history {id: [{v, lines}]}, mech_history [{v, lines}]); texts are {lang: str}.
+
+    Versions listed in history_frozen.json are taken from it as they are and their definitions
+    here are skipped, so only newer versions are diffed (against 'cur'). freeze=True recomputes
+    every defined version and rewrites the file: run it before switching to a new game version.
+    """
+    frozen = {'versions': [], 'entries': {}, 'mech': []}
+    if not freeze and FROZEN_PATH.exists():
+        frozen = json.loads(FROZEN_PATH.read_text(encoding='utf-8'))
+    done = set(frozen['versions'])
     ctx = _Ctx(data, tr, render)
-    hist = {}
+    hist = copy.deepcopy(frozen['entries'])
+    stale = []
     for v, eid, ops in ENTRY_HISTORY:
+        if v in done:
+            if not any(x['v'] == v for x in hist.get(eid, [])):
+                stale.append((v, eid))
+            continue
         lst = hist.setdefault(eid, [])
         same = next((x for x in lst if x['v'] == v), None)
         if same:
@@ -1393,10 +1420,18 @@ def build_history(data, tr, render):
             assert nat in NATS, nat
             ln['nat'] = nat
         return ln
-    mech = [{'v': v, 'lines': [mech_line(n) for n in notes]} for v, notes in MECH_HISTORY]
+    mech = copy.deepcopy(frozen['mech'])
+    mech += [{'v': v, 'lines': [mech_line(n) for n in notes]} for v, notes in MECH_HISTORY if v not in done]
     mech.sort(key=lambda x: _vkey(x['v']), reverse=True)
     for eid, ln in UNTAGGED:
         print(f"  history: no nature for {eid} {ln['k']}: {str(ln.get('to') or ln.get('text') or ln)[:80]}")
+    for v, eid in stale:
+        print(f"  history: {v} is frozen, new entry {eid} ignored (rerun with --freeze-history)")
+    if freeze:
+        versions = sorted({v for v, _, _ in ENTRY_HISTORY} | {v for v, _ in MECH_HISTORY}, key=_vkey)
+        FROZEN_PATH.write_text(json.dumps({'versions': versions, 'entries': hist, 'mech': mech},
+                                          ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+        print(f"  history: froze {', '.join(versions)} -> {FROZEN_PATH.name}")
     return hist, mech
 
 
