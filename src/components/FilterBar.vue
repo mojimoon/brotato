@@ -114,6 +114,24 @@
       </template>
     </el-dropdown>
 
+    <el-dropdown v-if="activeTab === 'items'" trigger="click" popper-class="dark-dropdown"
+      @command="(v) => { filterMutLimit = v; onFilterChange(); }">
+      <el-button class="filter-btn" :class="{ 'has-value': filterMutLimit !== null }">
+        {{ filterMutLimit !== null ? mutLimitLabel(filterMutLimit) : S.mutLimit }}
+        <el-icon class="el-icon--right">
+          <ArrowDown />
+        </el-icon>
+      </el-button>
+      <template #dropdown>
+        <el-dropdown-menu>
+          <el-dropdown-item :command="null" :class="{ 'is-active-opt': filterMutLimit === null }">{{ S.all
+          }}</el-dropdown-item>
+          <el-dropdown-item v-for="f in MUT_LIMIT_FILTERS" :key="f" :command="f"
+            :class="{ 'is-active-opt': filterMutLimit === f }">{{ mutLimitLabel(f) }}</el-dropdown-item>
+        </el-dropdown-menu>
+      </template>
+    </el-dropdown>
+
     <el-button v-if="hasActiveFilter" class="filter-btn clear-btn" @click="clearAllFilters">
       <el-icon>
         <Close />
@@ -177,7 +195,7 @@
 import { Search, Sort, ArrowDown, View, Hide, Close, More, MoreFilled } from '@element-plus/icons-vue'
 import {
   searchText, activeTab, S, filterTier, tierDisplayName, onFilterChange, filterType,
-  filterSet, availableSets, filterTag, allTags, tagTr, filterItemSet, itemSetIds, filterSpecial, SPECIAL_FILTERS, specialLabel, itemSetName, rawData, hasActiveFilter,
+  filterSet, availableSets, filterTag, allTags, tagTr, filterItemSet, itemSetIds, filterSpecial, SPECIAL_FILTERS, specialLabel, filterMutLimit, MUT_LIMIT_FILTERS, mutLimitLabel, itemSetName, rawData, hasActiveFilter,
   clearAllFilters, sortBy, currentSortLabel, showBadges, showFrames,
 } from '../store/codexStore'
 </script>

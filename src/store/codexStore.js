@@ -2,7 +2,7 @@ import { ref, computed, watch, nextTick } from 'vue'
 
 // ---- 数据基准地址 ----
 export const BASE = import.meta.env.MODE === 'production'
-  ? 'https://cdn.jsdmirror.com/gh/mojimoon/brotato@v1.2.0.6.0/public/'
+  ? 'https://cdn.jsdmirror.com/gh/mojimoon/brotato@v1.2.0.6.1/public/'
   : import.meta.env.BASE_URL
 
 // ---- 共享字符串字典 ----
@@ -38,6 +38,7 @@ export const filterTier = ref(null)
 export const filterType = ref(null)
 export const filterItemSet = ref(null)
 export const filterSpecial = ref(null)
+export const filterMutLimit = ref(null)
 export const filterSet = ref(null)
 export const selectedItem = ref(null)
 export const currentTierIndex = ref(0)
@@ -308,6 +309,24 @@ export function matchesSpecial(item, f) {
 export function specialLabel(f) {
   if (f === 'fossil') return S.value.fossil
   return rawData.value.translations?.[f === 'meca' ? 'MECA_ITEMS' : 'MUTANT_ITEMS'] || f
+}
+
+// 异变限制（main.py item_mutation_limit）：无法复制 / 需异变≥58 / 复制有上限
+export const MUT_LIMIT_FILTERS = ['no_copy', 'min_evo', 'cap']
+export function mutLimitLabel(kind) {
+  if (kind === 'no_copy') return S.value.mutNoCopy
+  if (kind === 'min_evo') return (S.value.mutNeed || '').replace('{0}', rawData.value.meta?.mutation_curve?.min_evo ?? 58)
+  return S.value.mutCapped
+}
+// 详情标签：label 带上限值，如 复制有上限(100%)；mark = 网格图标左下角标（× / ≥）
+export function mutLimitTag(item) {
+  const ml = item?.mut_limit
+  if (!ml) return null
+  const s = S.value
+  if (ml.kind === 'no_copy') return { cls: 'mut-no-copy', label: s.mutNoCopy, desc: s.mutNoCopyDesc, mark: '×' }
+  if (ml.kind === 'min_evo') return { cls: 'mut-min-evo', label: mutLimitLabel('min_evo'), desc: (s.mutMinEvoDesc || '').replace('{0}', ml.min), mark: '≥' }
+  const vals = (ml.caps || []).map(c => c.pct ? `${c.value}%` : `${c.value}`)
+  return { cls: 'mut-cap', label: `${s.mutCapped}${vals.length ? `(${vals.join(' / ')})` : ''}`, desc: s.mutCappedDesc, mark: null }
 }
 
 // DLC2 进化物品角标图标：机械部件 / 异变催化果（双路线两个都显示）
@@ -689,6 +708,7 @@ export const currentDisplayList = computed(() => {
   if (filterTier.value != null && filterTier.value !== '' && activeTab.value !== 'characters') list = list.filter(i => i.tier === filterTier.value)
   if (filterItemSet.value) list = list.filter(i => i.set === filterItemSet.value)
   if (activeTab.value === 'items' && filterSpecial.value) list = list.filter(i => matchesSpecial(i, filterSpecial.value))
+  if (activeTab.value === 'items' && filterMutLimit.value) list = list.filter(i => i.mut_limit?.kind === filterMutLimit.value)
   if (activeTab.value === 'weapons' && filterType.value && filterType.value !== '') list = list.filter(i => i.type === filterType.value)
   if (activeTab.value === 'weapons' && filterSet.value && filterSet.value !== '') list = list.filter(i => (i.sets || []).includes(filterSet.value))
   if ((activeTab.value === 'items' || activeTab.value === 'characters') && filterTag.value && filterTag.value !== '') {
@@ -1233,7 +1253,7 @@ export function onKeyDown(e) {
 }
 
 export function onFilterChange() { }
-export const hasActiveFilter = computed(() => searchText.value || filterTier.value !== null || filterType.value || filterSet.value !== null || filterItemSet.value !== null || filterSpecial.value !== null || filterTag.value !== null)
+export const hasActiveFilter = computed(() => searchText.value || filterTier.value !== null || filterType.value || filterSet.value !== null || filterItemSet.value !== null || filterSpecial.value !== null || filterMutLimit.value !== null || filterTag.value !== null)
 export function clearAllFilters() {
   searchText.value = ''
   filterTier.value = null
@@ -1241,12 +1261,13 @@ export function clearAllFilters() {
   filterSet.value = null
   filterItemSet.value = null
   filterSpecial.value = null
+  filterMutLimit.value = null
   filterTag.value = null
 }
 
 export function onTabChange() {
   filterType.value = null; filterSet.value = null; filterTag.value = null
-  sortBy.value = 'default'; searchText.value = ''; filterTier.value = null; filterItemSet.value = null; filterSpecial.value = null
+  sortBy.value = 'default'; searchText.value = ''; filterTier.value = null; filterItemSet.value = null; filterSpecial.value = null; filterMutLimit.value = null
   if (!pendingNavigate.value) {
     selectedItem.value = null
     if (activeTab.value !== 'resources') {

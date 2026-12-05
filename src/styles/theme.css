@@ -63,6 +63,7 @@
   --btn-border-off: #2f3445;
   --price-final: #f39c12;
   --badge-red: #c0392b;
+  --badge-mutant: #6f9a12;
   --badge-orange: #d35400;
   /* value-state (gold) shared by filter/sort buttons */
   --val-text: #fff4cf;
@@ -252,6 +253,7 @@ html.light-theme, body.light-theme {
   --nightmare: #e53935;
   --price-final: #1e88e5;
   --badge-red: #c0392b;
+  --badge-mutant: #6f9a12;
   --badge-orange: #e65100;
   --val-text: #7c5a06;
   --val-border: #c59c43;

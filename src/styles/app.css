@@ -144,6 +144,8 @@
 .item-limit-badge { color: #fff; cursor: help; }
 .item-limit-badge.unique { background: var(--badge-red); }
 .item-limit-badge.limited { background: var(--badge-orange); }
+.corner-br { bottom: 0; right: 0; border-radius: 6px 0 0 0; }
+.item-mut-badge { color: #fff; cursor: help; font-size: 9px; height: 12px; min-width: 12px; padding: 0 3px; background: var(--badge-mutant); }
 
 /* Detail Panel */
 .detail-panel {
@@ -221,7 +223,7 @@
 .badge-set-abyssal_terrors { background: var(--accent-purple); }
 .badge-set-primal_dread { background: linear-gradient(90deg, #6f9a12 50%, #1f8fbf 50%); text-shadow: 0 0 2px rgba(0, 0, 0, 0.6); }
 .badge-evo-meca { background: #1f8fbf; }
-.badge-evo-mutant { background: #6f9a12; }
+.badge-evo-mutant { background: var(--badge-mutant); }
 .curse-slider { flex: 1; min-width: 150px; --el-slider-height: 4px; }
 .curse-slider .el-slider__runway { background: var(--curse-off-bg); }
 .curse-slider .el-slider__bar { background: var(--curse-deep); }
@@ -292,6 +294,13 @@ div.no-mut-copy { margin-top: 6px; white-space: normal; }
 .limit-badge { font-size: 11px; padding: 4px 10px; border-radius: 4px; color: #fff; font-weight: 600; line-height: 1.4; }
 .limit-badge.unique { background: var(--badge-red); }
 .limit-badge.limited { background: var(--badge-orange); }
+.mut-limit-badge { cursor: help; background: var(--badge-mutant); display: inline-flex; align-items: center; }
+.mut-limit-badge .badge-icon { width: 14px; height: 14px; margin: -2px 2px -2px 0; }
+/* 详情标签分行：第一行 = 来源 / 进化 / 数量上限 / 异变限制（实心色块），第二行 = 道具标签（可点击筛选） */
+.badge-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; width: 100%; }
+.badge-row-tags { gap: 4px; }
+.badge-row:not(:has(span)) { display: none; }
+.badge-row-tags .tag-badge { font-size: 11px; padding: 2px 8px; }
 .tag-pet { background: var(--tag-pet-bg); color: var(--tag-pet-fg); }
 .tag-pet:hover { background: var(--tag-pet-bg-hover) !important; color: var(--tag-pet-fg-hover) !important; }
 .tag-structure_real { background: var(--tag-struct-bg); color: var(--tag-struct-fg); }

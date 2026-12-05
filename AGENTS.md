@@ -68,6 +68,7 @@ public/data/brotato_data.<lang>.json ×13 + languages.json + public/icons/
 - 诅咒：`_build_curse_types()` 开头是 1.2 / DLC2 规则（照 `dlc_1_data.gd curse_item()`，NullEffect 子类只提高 `value`）；`scaling_cursed()` 为 False 的效果在 `<scaling>` 上加 `fixed="1"`，前端诅咒时不放大（燃烧、生成冷却型建筑、光剑反弹等）
 - 关联内容 `related`（`add_related()`）：道具按 `replaced_by` 链（沙漏、金鱼、魔镜、扫描仪、恐龙蛋→弹药恐龙）；角色按初始道具 / 武器效果。角色 `starting_items` 是武器选择界面里可选的初始道具（驯兽师）。前端 `RelatedSection.vue`
 - 角色禁用道具 `banned`：`banned_item_groups` 按游戏 `singletons/item_service.gd` 的 `item_groups` 展开（`load_item_groups()`）+ `banned_items`，去重；只影响商店道具池，无尽波次不生效。前端 `CharacterDetail.vue` 复用 `RelatedSection`
+- 道具 `mut_limit`（`item_mutation_limit()`，复刻 `can_effect_be_copied_by_mutation()` 遍历全部效果）：`no_copy` 无法复制 / `min_evo` 全部候选需异变≥58 / `cap` 达到运行时上限（概率 100%、敌人速度 −75%、水母盾 3 个等，`caps` 带值）后不再复制。`dlc_2_data.gd` 的 `Keys.X_hash` 经 `KEY_STRINGS`（`singletons/keys.gd`）转成键字符串（`stat_jellyshield_count` → `jellyshield_count`）。前端：筛选「异变限制」、详情标签、网格左下角 × / ≥
 - 道具 `can_be_looted = false` 或 `max_nb = 0` 不进商店，`value` 置 0；`fossil` 标记按 `item_fossil_` 前缀
 - 游戏版本号从 `singletons/progress_data.gd` 的 `VERSION` 读取，写入 `meta.game_version`（页头显示）
 - 语言列表 `LANGS`（13 种）在 `main.py` 与 `build_ui_strings.py` 中各有一份，**顺序必须一致**；`LANG_META` 输出为 `languages.json`

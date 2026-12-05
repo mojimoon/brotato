@@ -1024,6 +1024,19 @@ def _merge_game_key_tables():
 _merge_game_key_tables()
 
 
+def _load_key_strings():
+    """singletons/keys.gd: Keys.<var>_hash -> key string (mostly equal; stat_jellyshield_count -> jellyshield_count...)."""
+    src = (BASE_DIR / 'singletons' / 'keys.gd').read_text(encoding='utf-8')
+    return dict(re.findall(r'var (\w+)_hash\s*:?\s*=\s*generate_hash\("([^"]+)"\)', src))
+
+
+KEY_STRINGS = _load_key_strings()
+
+
+def _keys_in(block):
+    return {KEY_STRINGS.get(k, k) for k in re.findall(r'Keys\.(\w+)_hash', block)}
+
+
 def _load_mutation_rules():
     """Key lists + effect-script class chains used by DLC2 can_effect_be_copied_by_mutation()."""
     src = (BASE_DIR / 'dlcs' / 'dlc_2' / 'dlc_2_data.gd').read_text(encoding='utf-8')
@@ -1031,7 +1044,7 @@ def _load_mutation_rules():
     for var in ('mutation_copy_blacklist', 'mutation_boolean_keys', 'mutation_copy_blacklist_scenes', 'mutation_remove_blacklist',
                 'mutation_min_scale', 'mutation_unscaled_keys', 'mutation_scaled_explosion_damage_keys'):
         block = re.search(r'var ' + var + r'[^\[{]*[\[{](.*?)[\]}]', src, re.DOTALL).group(1)
-        lists[var] = set(re.findall(r'Keys\.(\w+)_hash', block)) | {p[6:] for p in re.findall(r'"(res://[^"]+)"', block)}
+        lists[var] = _keys_in(block) | {p[6:] for p in re.findall(r'"(res://[^"]+)"', block)}
     by_path, by_name = {}, {}
     for d in ('effects', 'items/global'):
         for p in (BASE_DIR / d).rglob('*.gd'):
@@ -1053,7 +1066,7 @@ def _load_mutation_remove_by_item():
     m = re.search(r'var mutation_remove_blacklist_by_item[^{]*\{(.*?)\n\}', src, re.DOTALL)
     if not m:
         return {}
-    return {item: set(re.findall(r'Keys\.(\w+)_hash', keys))
+    return {item: _keys_in(keys)
             for item, keys in re.findall(r'Keys\.(\w+)_hash\s*:\s*\[(.*?)\]', m.group(1), re.DOTALL)}
 
 
@@ -1131,6 +1144,90 @@ def mutation_copy_info(eff, script_path):
     info['burn'] = 'BurnChanceEffect' in chain   # 1.2.0.4-beta1: only burning_data.damage scales
     info['explode_dmg'] = info['explode'] and bool(keys & MUTATION_LISTS['mutation_scaled_explosion_damage_keys'])
     return info
+
+
+def _load_mutation_cap_rules():
+    src = (BASE_DIR / 'dlcs' / 'dlc_2' / 'dlc_2_data.gd').read_text(encoding='utf-8')
+    lists = {}
+    for var in ('mutation_saturating_chance_keys', 'mutation_saturating_chance_custom_keys',
+                'mutation_cumulative_explosion_keys', 'mutation_marker_text_keys'):
+        block = re.search(r'var ' + var + r'[^\[{]*[\[{](.*?)[\]}]', src, re.DOTALL).group(1)
+        lists[var] = _keys_in(block)
+    const = lambda k: float(re.search(r'const ' + k + r'\s*:?\s*=\s*([-\d.]+)', src).group(1))
+    unit = (BASE_DIR / 'entities' / 'units' / 'unit' / 'unit.gd').read_text(encoding='utf-8')
+    lists['MAX_JELLYSHIELD_COUNT'] = int(const('MAX_JELLYSHIELD_COUNT'))
+    lists['MAX_USEFUL_CHANCE'] = int(const('MAX_USEFUL_CHANCE'))
+    lists['DEFAULT_PROJECTILE_DMG_REDUCTION'] = const('DEFAULT_PROJECTILE_DMG_REDUCTION')
+    lists['MIN_ENEMY_SPEED'] = int(re.search(r'const MIN_ENEMY_SPEED\s*:?\s*=\s*([-\d\s]+)', unit).group(1).replace(' ', ''))
+    return lists
+
+
+MUTATION_CAP_RULES = _load_mutation_cap_rules()
+
+
+def item_mutation_limit(parsed, item_id):
+    """Item-level mutation-source limit (DLC2 can_effect_be_copied_by_mutation over all effects):
+    None = always has a copy candidate; {'kind': 'no_copy'} = never; {'kind': 'min_evo', 'min': 58} = every
+    candidate needs mutation scale >= MUTATION_ENTITY_MIN_SCALE; {'kind': 'cap', 'caps': [...]} = every
+    candidate stops being copyable once its run-state cap is reached (some also need >= 58, e.g. chimera cells)."""
+    if item_id == 'item_tumor':   # is_tumor(): never a copy source
+        return {'kind': 'no_copy'}
+    R = MUTATION_CAP_RULES
+    ext = parsed['ext_resources']
+    kinds, caps = [], []
+    for ref in parsed['data'].get('effects') or []:
+        if not (isinstance(ref, dict) and ref.get('_ext') in ext):
+            continue
+        p = BASE_DIR / ext[ref['_ext']]['path']
+        e = parse_effect_file(p)
+        if not e:
+            continue
+        raw = parse_tres_file(p)
+        sc = raw['data'].get('script')
+        script_path = raw['ext_resources'][sc['_ext']]['path'] if isinstance(sc, dict) and sc.get('_ext') in raw['ext_resources'] else None
+        scn = raw['data'].get('scene')
+        scene_path = raw['ext_resources'][scn['_ext']]['path'] if isinstance(scn, dict) and scn.get('_ext') in raw['ext_resources'] else None
+        if mutation_copyable(e, script_path, scene_path) is not True:
+            continue
+        key, ckey = e.get('key', ''), e.get('custom_key', '')
+        if e.get('text_key') == '[EMPTY]' and key not in R['mutation_marker_text_keys']:
+            continue
+        if key == 'fog_visibility':   # difficulty <= NIGHTMARE_MIN_DIFFICULTY without permanent fog
+            continue
+        chain = set(_script_classes(script_path) if script_path else ['Effect'])
+        if 'ExplodingEffect' in chain and (e.get('extra') or {}).get('chance', 1.0) >= 1.0:
+            continue   # _is_saturated_explosion_chance: always saturated
+        cap = None
+        pct = R['MAX_USEFUL_CHANCE']
+        if 'ExplodingEffect' in chain and key in R['mutation_cumulative_explosion_keys']:
+            cap = {'key': key, 'value': pct, 'pct': True}
+        elif key == 'jellyshield_count':
+            cap = {'key': key, 'value': R['MAX_JELLYSHIELD_COUNT']}
+        elif key == 'remove_speed':
+            cap = {'key': key, 'value': (e.get('extra') or {}).get('value2', 0), 'pct': True}
+        elif key == 'enemy_speed':
+            cap = {'key': key, 'value': R['MIN_ENEMY_SPEED'], 'pct': True}
+        elif key in ('piercing_damage', 'bounce_damage'):   # weapon's piercing / bounce damage reduction (default 50%)
+            cap = {'key': key, 'value': round(R['DEFAULT_PROJECTILE_DMG_REDUCTION'] * 100), 'pct': True}
+        elif 'BurnChanceEffect' in chain and not (e.get('burning_data') or {}).get('damage'):
+            cap = {'key': 'burn_chance', 'value': pct, 'pct': True}
+        elif ckey == 'consumable_stats_while_max':   # _is_consumable_stat_while_max_capped: tumor copy reached value2
+            cap = {'key': ckey, 'value': (e.get('extra') or {}).get('value2', 0)}
+        elif ckey in R['mutation_saturating_chance_custom_keys'] or key in R['mutation_saturating_chance_keys']:
+            cap = {'key': ckey if ckey in R['mutation_saturating_chance_custom_keys'] else key, 'value': pct, 'pct': True}
+        if cap is None:
+            if mutation_copy_info(e, script_path).get('min'):
+                kinds.append('min_evo')
+                continue
+            return None
+        kinds.append('cap')
+        if cap not in caps:
+            caps.append(cap)
+    if not kinds:
+        return {'kind': 'no_copy'}
+    if 'cap' not in kinds:
+        return {'kind': 'min_evo', 'min': MUTATION_MIN_EVOLUTION}
+    return {'kind': 'cap', 'caps': caps}
 
 # Sign constants (from Effect.Sign enum)
 SIGN_POSITIVE = 0
@@ -3888,6 +3985,7 @@ def parse_item(data_file, set_id, field='items'):
         'tags': tags,
         'replaced_by': get_upgrades_into(parsed, 'replaced_by'),  # consumed / advancing items (hourglass, dino egg...)
         **({'evolution': EVOLUTION_FIELDS[field]} if field in EVOLUTION_FIELDS else {}),
+        **({'mut_limit': ml} if (ml := item_mutation_limit(parsed, entry['id'])) else {}),
     }
 
 
