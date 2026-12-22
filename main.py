@@ -16,9 +16,9 @@ logging.basicConfig(
 log = logging.getLogger(__name__)
 
 CODEX_DIR = Path(__file__).resolve().parent            # codex/
-# decompiled game root: $BROTATO_GAME, else codex/.. if it is a Godot project, else ../1.2.0.6
+# decompiled game root: $BROTATO_GAME, else codex/.. if it is a Godot project, else ../1.2.0.8
 BASE_DIR = Path(os.environ.get('BROTATO_GAME') or (
-    CODEX_DIR.parent if (CODEX_DIR.parent / 'project.godot').exists() else CODEX_DIR.parent / '1.2.0.6'))
+    CODEX_DIR.parent if (CODEX_DIR.parent / 'project.godot').exists() else CODEX_DIR.parent / '1.2.0.8'))
 OUTPUT_DIR = CODEX_DIR / "public"
 OUTPUT_JSON = OUTPUT_DIR / "data" / "brotato_data.json"
 OUTPUT_ICONS = OUTPUT_DIR / "icons"

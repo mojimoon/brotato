@@ -5437,19 +5437,19 @@
     {
      "k": "note",
      "text": {
-      "en": "Mutation fruit: drop chance 3% → 4%; from wave 30 it drops by 1% every 10 waves (min 1%)",
-      "fr": "Fruit de mutation : chance de butin 3 % → 4 % ; dès la vague 30, −1 % toutes les 10 vagues (min 1 %)",
-      "zh": "异变果：掉落几率 3% → 4%；第 30 波起每 10 波降低 1%，最低 1%",
-      "ja": "変異フルーツ：ドロップ率 3% → 4%。ウェーブ30から10ウェーブごとに1%下がる（最低1%）",
-      "ko": "돌연변이 과일: 드롭 확률 3% → 4%; 30웨이브부터 10웨이브마다 1% 감소 (최소 1%)",
-      "zh_TW": "突變果實：掉落機率 3% → 4%；第 30 波起每 10 波降低 1%，最低 1%",
-      "ru": "Плод-мутаген: шанс выпадения 3% → 4%; с 30-й волны снижается на 1% каждые 10 волн (мин. 1%)",
-      "pl": "Owoc mutacji: szansa na upuszczenie 3% → 4%; od fali 30 spada o 1% co 10 fal (min. 1%)",
-      "es": "Fruta de mutación: probabilidad de soltarse 3% → 4%; desde la oleada 30 baja un 1% cada 10 oleadas (mín. 1%)",
+      "en": "Mutagen: drop chance 3% → 4%; from wave 30 it drops by 1% every 10 waves (min 1%)",
+      "fr": "Mutagène : chance de butin 3 % → 4 % ; dès la vague 30, −1 % toutes les 10 vagues (min 1 %)",
+      "zh": "诱变剂：掉落几率 3% → 4%；第 30 波起每 10 波降低 1%，最低 1%",
+      "ja": "変異遺伝子：ドロップ率 3% → 4%。ウェーブ30から10ウェーブごとに1%下がる（最低1%）",
+      "ko": "돌연변이 유발원: 드롭 확률 3% → 4%; 30웨이브부터 10웨이브마다 1% 감소 (최소 1%)",
+      "zh_TW": "誘變劑：掉落機率 3% → 4%；第 30 波起每 10 波降低 1%，最低 1%",
+      "ru": "мутаген: шанс выпадения 3% → 4%; с 30-й волны снижается на 1% каждые 10 волн (мин. 1%)",
+      "pl": "Mutagen: szansa na upuszczenie 3% → 4%; od fali 30 spada o 1% co 10 fal (min. 1%)",
+      "es": "Mutagenico: probabilidad de soltarse 3% → 4%; desde la oleada 30 baja un 1% cada 10 oleadas (mín. 1%)",
       "pt": "Fruta de mutação: chance de queda 3% → 4%; a partir da onda 30 cai 1% a cada 10 ondas (mín. 1%)",
-      "de": "Mutationsfrucht: Dropchance 3% → 4%; ab Welle 30 sinkt sie alle 10 Wellen um 1% (min. 1%)",
-      "tr": "Mutasyon meyvesi: düşme şansı %3 → %4; 30. dalgadan itibaren her 10 dalgada %1 azalır (en az %1)",
-      "it": "Frutto della mutazione: probabilità di rilascio 3% → 4%; dall'ondata 30 cala dell'1% ogni 10 ondate (min 1%)"
+      "de": "Mutagen: Dropchance 3% → 4%; ab Welle 30 sinkt sie alle 10 Wellen um 1% (min. 1%)",
+      "tr": "Mutajen: düşme şansı %3 → %4; 30. dalgadan itibaren her 10 dalgada %1 azalır (en az %1)",
+      "it": "Mutageno: probabilità di rilascio 3% → 4%; dall'ondata 30 cala dell'1% ogni 10 ondate (min 1%)"
      },
      "nat": "rework"
     },
@@ -5499,19 +5499,19 @@
     {
      "k": "note",
      "text": {
-      "en": "Mutation fruit: base drop chance from mutated enemies 2% → 3%",
-      "fr": "Fruit de mutation : chance de butin de base des ennemis mutés 2 % → 3 %",
-      "zh": "异变果：异变敌人的基础掉落几率 2% → 3%",
-      "ja": "変異フルーツ：変異した敵の基本ドロップ率 2% → 3%",
-      "ko": "돌연변이 과일: 돌연변이 적의 기본 드롭 확률 2% → 3%",
-      "zh_TW": "突變果實：異變敵人的基礎掉落機率 2% → 3%",
-      "ru": "Плод-мутаген: базовый шанс выпадения с мутировавших врагов 2% → 3%",
-      "pl": "Owoc mutacji: bazowa szansa na upuszczenie przez zmutowanych wrogów 2% → 3%",
-      "es": "Fruta de mutación: probabilidad base de soltarse de enemigos mutados 2% → 3%",
+      "en": "Mutagen: base drop chance from mutated enemies 2% → 3%",
+      "fr": "Mutagène : chance de butin de base des ennemis mutés 2 % → 3 %",
+      "zh": "诱变剂：异变敌人的基础掉落几率 2% → 3%",
+      "ja": "変異遺伝子：変異した敵の基本ドロップ率 2% → 3%",
+      "ko": "돌연변이 유발원: 돌연변이 적의 기본 드롭 확률 2% → 3%",
+      "zh_TW": "誘變劑：異變敵人的基礎掉落機率 2% → 3%",
+      "ru": "мутаген: базовый шанс выпадения с мутировавших врагов 2% → 3%",
+      "pl": "Mutagen: bazowa szansa na upuszczenie przez zmutowanych wrogów 2% → 3%",
+      "es": "Mutagenico: probabilidad base de soltarse de enemigos mutados 2% → 3%",
       "pt": "Fruta de mutação: chance base de queda de inimigos mutados 2% → 3%",
-      "de": "Mutationsfrucht: Basis-Dropchance mutierter Gegner 2% → 3%",
-      "tr": "Mutasyon meyvesi: mutasyonlu düşmanlardan temel düşme şansı %2 → %3",
-      "it": "Frutto della mutazione: probabilità base di rilascio dai nemici mutati 2% → 3%"
+      "de": "Mutagen: Basis-Dropchance mutierter Gegner 2% → 3%",
+      "tr": "Mutajen: mutasyonlu düşmanlardan temel düşme şansı %2 → %3",
+      "it": "Mutageno: probabilità base di rilascio dai nemici mutati 2% → 3%"
      },
      "nat": "buff"
     }
@@ -5541,19 +5541,19 @@
     {
      "k": "note",
      "text": {
-      "en": "Initial mutation: Evolution needed for 100% copy strength 150; for 70% strength and for copying pets, structures and other special effects 67. Mutation fruit: 2% drop chance from mutated enemies",
-      "fr": "Mutation initiale : Évolution requise pour 100 % de puissance de copie 150 ; pour 70 % et la copie des familiers, structures et autres effets spéciaux 67. Fruit de mutation : 2 % de chance de butin sur les ennemis mutés",
-      "zh": "异变初期性能：复制效果 100% 强度阈值 150，70% 强度和复制宠物、构筑物等特殊效果阈值 67。异变果：异变敌人的掉落几率 2%",
-      "ja": "変異の初期性能：コピー強度100%に必要な進化 150、強度70%とペット・建造物などの特殊効果のコピーに必要な値 67。変異フルーツ：変異した敵のドロップ率 2%",
-      "ko": "돌연변이 초기 성능: 복제 강도 100%에 필요한 진화 150, 강도 70% 및 펫·구조물 등 특수 효과 복제에 필요한 값 67. 돌연변이 과일: 돌연변이 적 드롭 확률 2%",
-      "zh_TW": "異變初期性能：複製效果 100% 強度閾值 150，70% 強度和複製寵物、構築物等特殊效果閾值 67。突變果實：異變敵人的掉落機率 2%",
-      "ru": "Исходная мутация: Эволюция для 100% силы копии 150; для 70% силы и копирования питомцев, построек и других особых эффектов 67. Плод-мутаген: шанс выпадения с мутировавших врагов 2%",
-      "pl": "Początkowa mutacja: Ewolucja potrzebna do 100% siły kopii 150; do 70% siły i kopiowania zwierzaków, konstrukcji i innych efektów specjalnych 67. Owoc mutacji: 2% szansy na upuszczenie przez zmutowanych wrogów",
-      "es": "Mutación inicial: Evolución necesaria para el 100% de potencia de copia 150; para el 70% y para copiar mascotas, estructuras y otros efectos especiales 67. Fruta de mutación: 2% de probabilidad de soltarse de enemigos mutados",
+      "en": "Initial mutation: Evolution needed for 100% copy strength 150; for 70% strength and for copying pets, structures and other special effects 67. Mutagen: 2% drop chance from mutated enemies",
+      "fr": "Mutation initiale : Évolution requise pour 100 % de puissance de copie 150 ; pour 70 % et la copie des familiers, structures et autres effets spéciaux 67. Mutagène : 2 % de chance de butin sur les ennemis mutés",
+      "zh": "异变初期性能：复制效果 100% 强度阈值 150，70% 强度和复制宠物、构筑物等特殊效果阈值 67。诱变剂：异变敌人的掉落几率 2%",
+      "ja": "変異の初期性能：コピー強度100%に必要な進化 150、強度70%とペット・建造物などの特殊効果のコピーに必要な値 67。変異遺伝子：変異した敵のドロップ率 2%",
+      "ko": "돌연변이 초기 성능: 복제 강도 100%에 필요한 진화 150, 강도 70% 및 펫·구조물 등 특수 효과 복제에 필요한 값 67. 돌연변이 유발원: 돌연변이 적 드롭 확률 2%",
+      "zh_TW": "異變初期性能：複製效果 100% 強度閾值 150，70% 強度和複製寵物、構築物等特殊效果閾值 67。誘變劑：異變敵人的掉落機率 2%",
+      "ru": "Исходная мутация: Эволюция для 100% силы копии 150; для 70% силы и копирования питомцев, построек и других особых эффектов 67. мутаген: шанс выпадения с мутировавших врагов 2%",
+      "pl": "Początkowa mutacja: Ewolucja potrzebna do 100% siły kopii 150; do 70% siły i kopiowania zwierzaków, konstrukcji i innych efektów specjalnych 67. Mutagen: 2% szansy na upuszczenie przez zmutowanych wrogów",
+      "es": "Mutación inicial: Evolución necesaria para el 100% de potencia de copia 150; para el 70% y para copiar mascotas, estructuras y otros efectos especiales 67. Mutagenico: 2% de probabilidad de soltarse de enemigos mutados",
       "pt": "Mutação inicial: Evolução necessária para 100% de força da cópia 150; para 70% e para copiar mascotes, estruturas e outros efeitos especiais 67. Fruta de mutação: 2% de chance de queda de inimigos mutados",
-      "de": "Ursprüngliche Mutation: Evolution für 100% Kopierstärke 150; für 70% Stärke und das Kopieren von Haustieren, Bauwerken und anderen Spezialeffekten 67. Mutationsfrucht: 2% Dropchance bei mutierten Gegnern",
-      "tr": "İlk mutasyon: %100 kopya gücü için gereken Evrim 150; %70 güç ve evcil hayvan, yapı gibi özel efektleri kopyalamak için 67. Mutasyon meyvesi: mutasyonlu düşmanlardan %2 düşme şansı",
-      "it": "Mutazione iniziale: Evoluzione necessaria per il 100% di potenza della copia 150; per il 70% e per copiare animali, strutture e altri effetti speciali 67. Frutto della mutazione: 2% di probabilità di rilascio dai nemici mutati"
+      "de": "Ursprüngliche Mutation: Evolution für 100% Kopierstärke 150; für 70% Stärke und das Kopieren von Haustieren, Bauwerken und anderen Spezialeffekten 67. Mutagen: 2% Dropchance bei mutierten Gegnern",
+      "tr": "İlk mutasyon: %100 kopya gücü için gereken Evrim 150; %70 güç ve evcil hayvan, yapı gibi özel efektleri kopyalamak için 67. Mutajen: mutasyonlu düşmanlardan %2 düşme şansı",
+      "it": "Mutazione iniziale: Evoluzione necessaria per il 100% di potenza della copia 150; per il 70% e per copiare animali, strutture e altri effetti speciali 67. Mutageno: 2% di probabilità di rilascio dai nemici mutati"
      }
     },
     {

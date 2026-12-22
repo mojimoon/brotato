@@ -511,6 +511,46 @@ ENTRY_HISTORY = [
     ('1.2.0.6', 'character_archaeologist', [('start', ['weapon_revolver_1'], [])]),
     ('1.2.0.6', 'weapon_revolver', [('start_for', ['character_archaeologist'])]),
     ('1.2.0.6', 'character_arsonist', [('ban', ['item_reinforced_steel'], {'nat': 'fix'})]),
+
+    # ---- 1.2.0.8 ----
+    ('1.2.0.8', 'character_sick', [('start', [], ['weapon_sticky_grenade_1', 'weapon_molotov_1'])]),
+    ('1.2.0.8', 'character_diver', [('start', [], ['weapon_blowgun_1'])]),
+    ('1.2.0.8', 'character_droid', [('start', [], ['weapon_medical_gun_1'])]),
+    ('1.2.0.8', 'character_arsonist', [('ban', ['item_strange_book', 'item_nail', 'item_toolbox', 'item_pencil'])]),
+    ('1.2.0.8', 'character_time_shifter', [
+        ('start', [], ['weapon_pruner_1']),
+        ('ban', ['item_adrenaline', 'item_chameleon', 'item_gambling_token', 'item_ghost_outfit',
+                 'item_cape', 'item_retromations_hoodie', 'item_riposte']),
+    ]),
+    ('1.2.0.8', 'character_wounded', [('ban', ['item_infected_skin'])]),
+    ('1.2.0.8', 'character_sailor', [('note', N(nat='fix',
+        en='The damage bonus against cursed enemies no longer applies to Mecha and Mutant enemies',
+        fr="Le bonus de dégâts contre les ennemis maudits ne s'applique plus aux ennemis mécas et mutants",
+        zh='对被诅咒敌人的伤害加成不再作用于机械化和异变敌人',
+        ja='呪われた敵へのダメージボーナスが、メカ化・変異した敵には適用されなくなった',
+        ko='저주받은 적에 대한 대미지 보너스가 더 이상 기계화 및 돌연변이 적에게 적용되지 않음',
+        zh_TW='對受詛咒敵人的傷害加成不再作用於機械化和異變敵人',
+        ru='Бонус к урону по проклятым врагам больше не действует на меха-врагов и мутантов',
+        pl='Premia do obrażeń przeciwko przeklętym wrogom nie działa już na wrogów mecha i mutantów',
+        es='La bonificación de daño contra enemigos con maldición ya no se aplica a los enemigos mecha y mutantes',
+        pt='O bônus de dano contra inimigos amaldiçoados não se aplica mais a inimigos Mecha e Mutantes',
+        de='Der Schadensbonus gegen verfluchte Gegner gilt nicht mehr für Mecha- und Mutanten-Gegner',
+        tr='Lanetli düşmanlara karşı hasar bonusu artık Meka ve Mutant düşmanlara uygulanmaz',
+        it='Il bonus ai danni contro i nemici maledetti non si applica più ai nemici Mecha e Mutanti'))]),
+    ('1.2.0.8', 'item_hungry_hungry_dinosaur', [('note', N(nat='fix',
+        en='Keeps its eaten fruits and size when a mutation re-adds it or rebuilds the {@ITEM_TUMOR}',
+        fr="Conserve les fruits mangés et sa taille quand une mutation l'ajoute à nouveau ou reconstruit la {@ITEM_TUMOR}",
+        zh='异变重新添加该宠物或重建{@ITEM_TUMOR}时，保留已吃的果子数和体型',
+        ja='変異でこのペットが追加し直されたり{@ITEM_TUMOR}が作り直されたりしても、食べたフルーツの数と大きさを維持する',
+        ko='돌연변이로 이 펫이 다시 추가되거나 {@ITEM_TUMOR}이(가) 다시 만들어져도 먹은 과일 수와 크기가 유지됨',
+        zh_TW='異變重新加入該寵物或重建{@ITEM_TUMOR}時，保留已吃的果實數和體型',
+        ru='Сохраняет съеденные фрукты и размер, когда мутация добавляет его заново или пересобирает {@ITEM_TUMOR}',
+        pl='Zachowuje zjedzone owoce i rozmiar, gdy mutacja dodaje go ponownie lub odtwarza {@ITEM_TUMOR}',
+        es='Conserva las frutas comidas y el tamaño cuando una mutación lo vuelve a añadir o reconstruye el {@ITEM_TUMOR}',
+        pt='Mantém as frutas comidas e o tamanho quando uma mutação o adiciona de novo ou reconstrói o {@ITEM_TUMOR}',
+        de='Behält gefressene Früchte und Größe, wenn eine Mutation ihn neu hinzufügt oder den {@ITEM_TUMOR} neu aufbaut',
+        tr='Bir mutasyon onu yeniden eklediğinde veya {@ITEM_TUMOR} yeniden oluşturulduğunda yediği meyveleri ve boyutunu korur',
+        it='Mantiene i frutti mangiati e la taglia quando una mutazione lo aggiunge di nuovo o ricostruisce il {@ITEM_TUMOR}'))]),
 ]
 
 
@@ -1083,7 +1123,7 @@ class _Ctx:
         return {L: eid for L in LANGS}
 
     def subst(self, text, L):
-        return re.sub(r'\{@([A-Z0-9_]+)\}', lambda m: self.tr(m.group(1), L), text)
+        return re.sub(r'\{@([A-Z0-9_]+)\}', lambda m: self.tr(m.group(1), L).strip(), text)   # some names end with a space (1.2.0.8 MUTATION_CONSUMABLE_FRUIT)
 
 
 def _nums(html):
